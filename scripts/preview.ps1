@@ -20,7 +20,7 @@ try {
         Invoke-Checked 'npx.cmd' @('--yes', 'create-expo-app@latest', 'mobile', '--template', 'blank', '--no-install')
     }
     Set-Location $project
-    if (-not (Test-Path 'node_modules/.bin/expo.cmd')) {
+    if (-not (Test-Path 'node_modules/expo-router/package.json')) {
         Invoke-Checked 'npm.cmd' @('install')
     }
     if (-not (Test-Path 'node_modules/react-native-web/package.json') -or
