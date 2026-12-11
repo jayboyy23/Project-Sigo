@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { usePlan } from "./src/store";
 import { dashboard, peso } from "./src/budget.mjs";
 import { AllowanceEnvelope, AllowanceTrail } from "./src/AllowanceEnvelope";
-import { colors } from "./src/ui";
+import { colors, systemFont } from "./src/ui";
 
 // Edit one tile's label, icon or destination here. Each inner array is one row.
 const rows = [
@@ -93,8 +93,9 @@ const styles = StyleSheet.create({
   greeting: {
     fontWeight: "700",
     color: colors.ink,
-    fontSize: 24,
-    letterSpacing: -0.5,
+    fontFamily: systemFont,
+    fontSize: 34,
+    letterSpacing: -1.2,
   },
   detail: { color: colors.ink, fontSize: 15, fontWeight: "500" },
   tileSection: {

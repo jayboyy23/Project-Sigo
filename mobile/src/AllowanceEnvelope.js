@@ -1,25 +1,65 @@
-import React, { useState } from "react";
-import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import {
+  AccessibilityInfo,
+  Animated,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { asDate, peso, shift } from "./budget.mjs";
-import { colors } from "./ui";
+import { GlassSurface } from "./GlassSurface";
+import { colors, systemFont } from "./ui";
 
 export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
   const [open, setOpen] = useState(false);
-  const [lift] = useState(() => new Animated.Value(0));
-  function toggle() {
-    setOpen(!open);
-    Animated.timing(lift, {
-      toValue: open ? 0 : -9,
-      duration: 180,
+  const [progress] = useState(() => new Animated.Value(0));
+  const [height, setHeight] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(true);
+  useEffect(() => {
+    let mounted = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((value) => {
+      if (mounted) setReduceMotion(value);
+    });
+    const sub = AccessibilityInfo.addEventListener(
+      "reduceMotionChanged",
+      setReduceMotion,
+    );
+    return () => {
+      mounted = false;
+      sub.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (reduceMotion) {
+      progress.setValue(open ? 1 : 0);
+      return;
+    }
+    const animation = Animated.spring(progress, {
+      toValue: open ? 1 : 0,
+      stiffness: 220,
+      damping: 28,
+      mass: 0.9,
+      overshootClamping: true,
       useNativeDriver: false,
-    }).start();
-  }
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [open, progress, reduceMotion]);
+  const lift = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -10],
+  });
+  const turn = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["0deg", "180deg"],
+  });
   return (
     <View>
       <Pressable
-        onPress={toggle}
+        onPress={() => setOpen((value) => !value)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`Left to spend today, ${peso(budget.left)}. ${open ? "Hide" : "Show"} breakdown`}
@@ -45,39 +85,58 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
             />
           </Svg>
           <View style={s.seal}>
-            <Ionicons
-              name={open ? "chevron-up" : "chevron-down"}
-              size={18}
-              color={colors.ink}
-            />
+            <GlassSurface radius={20} tintColor="rgba(255,159,113,0.86)" />
+            <Animated.View style={{ transform: [{ rotate: turn }] }}>
+              <Ionicons name="chevron-down" size={18} color={colors.ink} />
+            </Animated.View>
           </View>
         </View>
       </Pressable>
-      {open && (
-        <View style={s.breakdown}>
-          {[
-            ["Reserved bills", budget.reserved],
-            ["Savings", budget.available.Savings],
-            ["School", budget.available.School],
-            ["Daily spending pool", budget.dailyPool],
-          ].map(([label, value]) => (
-            <View style={s.line} key={label}>
-              <Text>{label}</Text>
-              <Text style={s.number}>{peso(value)}</Text>
-            </View>
-          ))}
-          <Pressable accessibilityRole="button" onPress={onPlan} style={s.link}>
-            <Text style={s.linkText}>
-              {!due
-                ? "Set up allowance plan"
-                : expired
-                  ? "Update allowance date"
-                  : "View allowance plan"}{" "}
-              ›
-            </Text>
-          </Pressable>
+      <Animated.View
+        pointerEvents={open ? "auto" : "none"}
+        accessibilityElementsHidden={!open}
+        importantForAccessibility={open ? "auto" : "no-hide-descendants"}
+        aria-hidden={!open}
+        style={{
+          height: Animated.multiply(progress, height),
+          opacity: progress,
+          overflow: "hidden",
+        }}
+      >
+        <View
+          onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
+          style={s.reveal}
+        >
+          <View style={s.breakdown}>
+            {[
+              ["Reserved bills", budget.reserved],
+              ["Savings", budget.available.Savings],
+              ["School", budget.available.School],
+              ["Daily spending pool", budget.dailyPool],
+            ].map(([label, value]) => (
+              <View style={s.line} key={label}>
+                <Text>{label}</Text>
+                <Text style={s.number}>{peso(value)}</Text>
+              </View>
+            ))}
+            <Pressable
+              accessibilityRole="button"
+              tabIndex={open ? 0 : -1}
+              onPress={onPlan}
+              style={s.link}
+            >
+              <Text style={s.linkText}>
+                {!due
+                  ? "Set up allowance plan"
+                  : expired
+                    ? "Update allowance date"
+                    : "View allowance plan"}{" "}
+                ›
+              </Text>
+            </Pressable>
+          </View>
         </View>
-      )}
+      </Animated.View>
     </View>
   );
 }
@@ -159,7 +218,9 @@ const s = StyleSheet.create({
   caption: { color: colors.white, fontSize: 15 },
   amount: {
     color: colors.white,
-    fontSize: 40,
+    fontFamily: systemFont,
+    fontVariant: ["tabular-nums"],
+    fontSize: 44,
     fontWeight: "700",
     letterSpacing: -1,
   },
@@ -173,10 +234,11 @@ const s = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: colors.coral,
+
     alignItems: "center",
     justifyContent: "center",
   },
+  reveal: { position: "absolute", left: 0, right: 0, top: 0 },
   breakdown: {
     padding: 16,
     borderWidth: 1,

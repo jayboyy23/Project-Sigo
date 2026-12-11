@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Platform,
   Pressable,
   Text,
   TextInput,
@@ -9,6 +10,14 @@ import {
 } from "react-native";
 import { useRouter, usePathname } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+
+import { GlassSurface } from "./GlassSurface";
+
+export const systemFont = Platform.select({
+  ios: "System",
+  web: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  default: "sans-serif",
+});
 
 // Shared colors and size controls. Screen-specific styles live beside each screen.
 export const colors = {
@@ -31,8 +40,19 @@ export const ui = StyleSheet.create({
     alignSelf: "center",
     paddingBottom: 40,
   },
-  title: { fontSize: 30, fontWeight: "800", color: colors.ink },
-  label: { fontSize: 16, fontWeight: "700", color: colors.ink },
+  title: {
+    fontFamily: systemFont,
+    fontSize: 34,
+    letterSpacing: -1.1,
+    fontWeight: "700",
+    color: colors.ink,
+  },
+  label: {
+    fontFamily: systemFont,
+    fontSize: 16,
+    fontWeight: "700",
+    color: colors.ink,
+  },
   text: { color: colors.ink, fontSize: 16 },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   card: {
@@ -154,16 +174,8 @@ export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        justifyContent: "space-evenly",
-        backgroundColor: colors.white,
-        borderTopWidth: 1,
-        borderColor: colors.line,
-        paddingVertical: 6,
-      }}
-    >
+    <View style={nav.dock}>
+      <GlassSurface radius={32} tintColor="rgba(234,245,240,0.86)" />
       {[
         ["Home", "home-outline", "/"],
         ["Log transaction", "add", "/entry"],
@@ -198,6 +210,16 @@ export function Footer() {
   );
 }
 const nav = StyleSheet.create({
+  dock: {
+    width: "92%",
+    maxWidth: 480,
+    alignSelf: "center",
+    marginVertical: 6,
+    flexDirection: "row",
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 32,
+  },
   symbol: {
     width: 44,
     height: 30,
