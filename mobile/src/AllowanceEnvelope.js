@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Defs, LinearGradient, Stop, Path } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { asDate, peso, shift } from "./budget.mjs";
 import { GlassSurface } from "./GlassSurface";
@@ -77,15 +77,22 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
             preserveAspectRatio="none"
             style={StyleSheet.absoluteFill}
           >
-            <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill={colors.sand} />
+            <Defs>
+              <LinearGradient id="fold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <Stop offset="0" stopColor="#FFFFFF" />
+                <Stop offset="0.55" stopColor="#EDEDEF" />
+                <Stop offset="1" stopColor="#DBDCDF" />
+              </LinearGradient>
+            </Defs>
+            <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="url(#fold)" />
             <Path
               d="M0 0 L180 27 L360 0 M0 62 L125 19 M360 62 L235 19"
-              stroke="#CDBD9D"
+              stroke="#C5C5C9"
               fill="none"
             />
           </Svg>
           <View style={s.seal}>
-            <GlassSurface radius={20} tintColor="rgba(255,159,113,0.86)" />
+            <GlassSurface radius={20} tintColor="rgba(255,255,255,0.72)" />
             <Animated.View style={{ transform: [{ rotate: turn }] }}>
               <Ionicons name="chevron-down" size={18} color={colors.ink} />
             </Animated.View>
@@ -173,7 +180,8 @@ export function AllowanceTrail({ today, due, values, onPlan }) {
                         s.bar,
                         {
                           height: Math.max(2, (30 * value) / peak),
-                          backgroundColor: i === 0 ? colors.coral : colors.teal,
+                          backgroundColor:
+                            i === 0 ? colors.graphite : colors.silver,
                         },
                       ]}
                     />
@@ -202,12 +210,14 @@ export function AllowanceTrail({ today, due, values, onPlan }) {
 const s = StyleSheet.create({
   envelope: {
     paddingTop: 14,
-    backgroundColor: "#E6D3B2",
+    backgroundColor: colors.pearl,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: 18,
     overflow: "hidden",
   },
   slip: {
-    backgroundColor: colors.teal,
+    backgroundColor: colors.white,
     borderRadius: 12,
     marginHorizontal: 12,
     paddingHorizontal: 18,
@@ -215,7 +225,7 @@ const s = StyleSheet.create({
     paddingBottom: 36,
     gap: 4,
   },
-  caption: { color: colors.white, fontSize: 15 },
+  caption: { color: colors.ink, fontSize: 15 },
   amount: {
     color: colors.white,
     fontFamily: systemFont,
@@ -250,7 +260,7 @@ const s = StyleSheet.create({
   line: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
   number: { fontWeight: "600", color: colors.ink },
   link: { paddingVertical: 10 },
-  linkText: { color: colors.teal, fontWeight: "600" },
+  linkText: { color: colors.graphite, fontWeight: "600" },
   trail: { gap: 4, paddingVertical: 8 },
   heading: { fontSize: 19, fontWeight: "700", color: colors.ink },
   note: { fontSize: 13, color: colors.muted },

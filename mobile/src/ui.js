@@ -21,17 +21,25 @@ export const systemFont = Platform.select({
 
 // Shared colors and size controls. Screen-specific styles live beside each screen.
 export const colors = {
-  ink: "#183B34",
-  teal: "#0f7663",
-  coral: "#ff7f50",
-  sand: "#f5e6ca",
+  ink: "#202124",
+  graphite: "#37383B",
+  silver: "#B5B6BA",
+  pearl: "#E9E9EB",
+  porcelain: "#F6F6F7",
   white: "#FFFFFF",
-  muted: "#52645B",
-  line: "#D6E2DD",
-  error: "#973E32",
+  muted: "#5A5B60",
+  line: "#DADADD",
 };
+export const allocationShades = [
+  "#343538",
+  "#A7A8AC",
+  "#696A6E",
+  "#CECFD2",
+  "#87888D",
+];
+
 export const ui = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+  screen: { flex: 1, backgroundColor: colors.porcelain },
   content: {
     padding: 20,
     gap: 16,
@@ -68,14 +76,14 @@ export const ui = StyleSheet.create({
     paddingVertical: 11,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: "#8D9D90",
+    borderColor: "#939498",
     backgroundColor: "white",
     color: colors.ink,
     fontSize: 16,
   },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" },
   button: {
-    backgroundColor: colors.teal,
+    backgroundColor: colors.graphite,
     alignSelf: "flex-start",
     paddingHorizontal: 15,
     paddingVertical: 12,
@@ -148,8 +156,8 @@ export function Choices({ items, value, onChange }) {
             style={[
               ui.chip,
               value === k && {
-                backgroundColor: colors.sand,
-                borderColor: colors.sand,
+                backgroundColor: colors.pearl,
+                borderColor: colors.pearl,
               },
             ]}
           >
@@ -175,7 +183,7 @@ export function Footer() {
   const router = useRouter();
   return (
     <View style={nav.dock}>
-      <GlassSurface radius={32} tintColor="rgba(234,245,240,0.86)" />
+      <GlassSurface radius={32} tintColor="rgba(255,255,255,0.76)" />
       {[
         ["Home", "home-outline", "/"],
         ["Log transaction", "add", "/entry"],
@@ -198,7 +206,7 @@ export function Footer() {
             <Ionicons
               name={icon}
               size={22}
-              color={path === "/entry" ? colors.ink : colors.teal}
+              color={path === "/entry" ? colors.white : colors.graphite}
             />
           </View>
           <Text style={[nav.label, pathname === path && nav.active]}>
@@ -226,7 +234,7 @@ const nav = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  add: { backgroundColor: colors.coral, borderRadius: 15 },
+  add: { backgroundColor: colors.graphite, borderRadius: 15 },
   label: { color: colors.muted, fontSize: 12 },
-  active: { color: colors.teal, fontWeight: "700" },
+  active: { color: colors.graphite, fontWeight: "700" },
 });

@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { peso, sortEntries } from "./budget.mjs";
-import { colors, systemFont } from "./ui";
+import { allocationShades as shades, colors, systemFont } from "./ui";
 
 function Tile({ title, icon, path, style, children }) {
   const router = useRouter();
@@ -14,7 +14,7 @@ function Tile({ title, icon, path, style, children }) {
       style={({ pressed }) => [s.tile, style, pressed && s.pressed]}
     >
       <View style={s.icons}>
-        <Ionicons name={icon} size={21} color={colors.teal} />
+        <Ionicons name={icon} size={21} color={colors.graphite} />
         <Ionicons name="chevron-forward" size={13} color={colors.muted} />
       </View>
       <Text style={s.title}>{title}</Text>
@@ -35,13 +35,6 @@ export function DashboardBento({ state, budget, today }) {
         : 0),
     0,
   );
-  const shades = [
-    colors.teal,
-    "#84B9AB",
-    colors.sand,
-    colors.coral,
-    colors.ink,
-  ];
   return (
     <View style={s.grid}>
       <View style={s.row}>
@@ -135,10 +128,10 @@ const s = StyleSheet.create({
     backgroundColor: colors.white,
     gap: 6,
   },
-  feature: { flex: 1.18, backgroundColor: "#E5F2EE", borderColor: "#D3E7E0" },
-  split: { backgroundColor: "#FBF3E5", borderColor: "#EDE0C9" },
+  feature: { flex: 1.18, backgroundColor: colors.pearl },
+  split: { backgroundColor: colors.white },
   wallet: { flex: 1.18 },
-  summary: { flex: 1, backgroundColor: "#FFF1EB", borderColor: "#F4DDD1" },
+  summary: { flex: 1, backgroundColor: colors.porcelain },
   pressed: { opacity: 0.77 },
   icons: {
     flexDirection: "row",
@@ -155,7 +148,7 @@ const s = StyleSheet.create({
   },
   entry: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: "#AACFC2",
+    borderColor: colors.silver,
     paddingTop: 8,
     gap: 2,
   },

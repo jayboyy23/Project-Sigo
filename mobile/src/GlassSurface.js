@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
       web: {
         backdropFilter: "blur(18px) saturate(145%)",
         boxShadow:
-          "inset 0 1px 1px rgba(255,255,255,0.95), 0 3px 12px rgba(25,58,49,0.09)",
+          "inset 0 1px 1px rgba(255,255,255,0.95), 0 3px 12px rgba(33,33,36,0.09)",
       },
     }),
   },
