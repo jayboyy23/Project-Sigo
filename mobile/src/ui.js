@@ -22,6 +22,8 @@ export const systemFont = Platform.select({
 // Shared colors and size controls. Screen-specific styles live beside each screen.
 export const colors = {
   ink: "#102645",
+  navy: "#142C58",
+  blushGlass: "rgba(255,212,231,0.90)",
   graphite: "#2157A1",
   silver: "#99BFF2",
   pearl: "#DCEAFF",
@@ -234,7 +236,7 @@ const nav = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  add: { backgroundColor: colors.graphite, borderRadius: 15 },
+  add: { backgroundColor: colors.navy, borderRadius: 15 },
   label: { color: colors.muted, fontSize: 12 },
   active: { color: colors.graphite, fontWeight: "700" },
 });

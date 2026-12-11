@@ -6,18 +6,24 @@ import { useRouter } from "expo-router";
 import { peso, sortEntries } from "./budget.mjs";
 import { allocationShades as shades, colors, systemFont } from "./ui";
 
+const tileGradients = {
+  "/transactions": ["#EDF8FF", "#A6CAFF"],
+  "/budget": ["#F3F2FF", "#CAD5FF"],
+  "/bills": ["#FFFFFF", "#FBE6F1"],
+  "/wallets": ["#F4FCFF", "#CBEDFC"],
+  "/summary": ["#F7FAFF", "#D4E3FA"],
+};
+
 function Tile({ title, icon, path, style, children }) {
   const router = useRouter();
+  const [from, to] = tileGradients[path];
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push(path)}
       style={({ pressed }) => [s.tile, style, pressed && s.pressed]}
     >
-      <BlueGradient
-        from="#FAFDFF"
-        to={style === s.feature ? "#B6D6FF" : "#DCE9FF"}
-      />
+      <BlueGradient from={from} to={to} />
       <View style={s.icons}>
         <Ionicons name={icon} size={21} color={colors.graphite} />
         <Ionicons name="chevron-forward" size={13} color={colors.muted} />

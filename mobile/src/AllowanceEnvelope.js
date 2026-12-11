@@ -67,7 +67,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
         style={s.envelope}
       >
         <Animated.View style={[s.slip, { transform: [{ translateY: lift }] }]}>
-          <BlueGradient from="#F2FAFF" to="#95BEFA" />
+          <BlueGradient from="#F2FAFF" to="#82AEF4" />
           <Text style={s.caption}>Left to spend today</Text>
           <Text style={s.amount}>{peso(budget.left)}</Text>
         </Animated.View>
@@ -94,7 +94,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
             />
           </Svg>
           <View style={s.seal}>
-            <GlassSurface radius={20} tintColor="rgba(236,248,255,0.85)" />
+            <GlassSurface radius={20} tintColor={colors.blushGlass} />
             <Animated.View style={{ transform: [{ rotate: turn }] }}>
               <Ionicons name="chevron-down" size={18} color={colors.ink} />
             </Animated.View>
@@ -183,7 +183,7 @@ export function AllowanceTrail({ today, due, values, onPlan }) {
                         {
                           height: Math.max(2, (30 * value) / peak),
                           backgroundColor:
-                            i === 0 ? colors.graphite : colors.silver,
+                            i === 0 ? colors.navy : colors.silver,
                         },
                       ]}
                     />
