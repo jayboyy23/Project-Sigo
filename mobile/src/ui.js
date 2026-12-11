@@ -7,21 +7,22 @@ import {
   ScrollView,
   StyleSheet,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, usePathname } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
 // Shared colors and size controls. Screen-specific styles live beside each screen.
 export const colors = {
-  ink: "#1D2937",
-  lime: "#ACE438",
-  paper: "#F7F8F4",
+  ink: "#183B34",
+  teal: "#0f7663",
+  coral: "#ff7f50",
+  sand: "#f5e6ca",
   white: "#FFFFFF",
   muted: "#52645B",
-  line: "#D9DFD4",
+  line: "#D6E2DD",
   error: "#973E32",
 };
 export const ui = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.paper },
+  screen: { flex: 1, backgroundColor: colors.white },
   content: {
     padding: 20,
     gap: 16,
@@ -54,7 +55,7 @@ export const ui = StyleSheet.create({
   },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" },
   button: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.teal,
     alignSelf: "flex-start",
     paddingHorizontal: 15,
     paddingVertical: 12,
@@ -69,16 +70,12 @@ export const ui = StyleSheet.create({
   },
 });
 export function Page({ title, children }) {
-  const router = useRouter();
   return (
     <ScrollView
       style={ui.screen}
       contentContainerStyle={ui.content}
       keyboardShouldPersistTaps="handled"
     >
-      <Pressable accessibilityRole="button" onPress={() => router.replace("/")}>
-        <Text style={ui.muted}>‹ Home</Text>
-      </Pressable>
       <Text accessibilityRole="header" style={ui.title}>
         {title}
       </Text>
@@ -128,7 +125,13 @@ export function Choices({ items, value, onChange }) {
             accessibilityRole="button"
             accessibilityState={{ selected: value === k }}
             onPress={() => onChange(k)}
-            style={[ui.chip, value === k && { backgroundColor: colors.lime }]}
+            style={[
+              ui.chip,
+              value === k && {
+                backgroundColor: colors.sand,
+                borderColor: colors.sand,
+              },
+            ]}
           >
             <Text style={{ color: colors.ink }}>{name}</Text>
           </Pressable>
@@ -148,40 +151,60 @@ export function Message({ text }) {
   ) : null;
 }
 export function Footer() {
+  const pathname = usePathname();
   const router = useRouter();
   return (
     <View
       style={{
         flexDirection: "row",
         justifyContent: "space-evenly",
-        backgroundColor: colors.ink,
-        paddingVertical: 12,
-        borderTopLeftRadius: 18,
-        borderTopRightRadius: 18,
+        backgroundColor: colors.white,
+        borderTopWidth: 1,
+        borderColor: colors.line,
+        paddingVertical: 6,
       }}
     >
       {[
-        ["Home", "home", "/"],
+        ["Home", "home-outline", "/"],
         ["Log transaction", "add", "/entry"],
-        ["Profile", "person", "/profile"],
+        ["Profile", "person-outline", "/profile"],
       ].map(([label, icon, path]) => (
         <Pressable
-          key={label}
+          key={path}
           accessibilityRole="button"
           accessibilityLabel={label}
+          accessibilityState={{ selected: pathname === path }}
           onPress={() => router.navigate(path)}
-          style={{
-            width: 46,
-            height: 46,
-            borderRadius: 23,
+          style={({ pressed }) => ({
+            flex: 1,
             alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: colors.lime,
-          }}
+            gap: 3,
+            opacity: pressed ? 0.65 : 1,
+          })}
         >
-          <Ionicons name={icon} size={26} color={colors.ink} />
+          <View style={[nav.symbol, path === "/entry" && nav.add]}>
+            <Ionicons
+              name={icon}
+              size={22}
+              color={path === "/entry" ? colors.ink : colors.teal}
+            />
+          </View>
+          <Text style={[nav.label, pathname === path && nav.active]}>
+            {label}
+          </Text>
         </Pressable>
       ))}
     </View>
   );
 }
+const nav = StyleSheet.create({
+  symbol: {
+    width: 44,
+    height: 30,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  add: { backgroundColor: colors.coral, borderRadius: 15 },
+  label: { color: colors.muted, fontSize: 12 },
+  active: { color: colors.teal, fontWeight: "700" },
+});

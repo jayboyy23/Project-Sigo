@@ -25,7 +25,7 @@ import {
   Message,
   colors,
 } from "../ui";
-const shades = ["#759922", "#3F8094", "#7965A1", "#A85F51", "#557466"];
+const shades = [colors.teal, colors.coral, colors.sand, colors.ink, "#82B8AC"];
 function SplitChart({ split }) {
   let offset = 0;
   return (
@@ -171,7 +171,7 @@ export default function Budget() {
                 maximumValue={5}
                 step={1}
                 value={weights[i]}
-                minimumTrackTintColor={colors.ink}
+                minimumTrackTintColor={colors.teal}
                 onValueChange={(v) =>
                   setWeights((old) =>
                     old.map((n, j) => (j === i ? Math.round(v) : n)),

@@ -6,13 +6,13 @@ import { PlanProvider } from "../store";
 import { colors, Footer } from "../ui";
 export default function Layout() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ink }}>
-      <StatusBar style="light" />
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.white }}>
+      <StatusBar style="dark" />
       <PlanProvider>
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: colors.paper },
+            contentStyle: { backgroundColor: colors.white },
           }}
         />
         <Footer />

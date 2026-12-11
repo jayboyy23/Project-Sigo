@@ -29,7 +29,7 @@ export default function App() {
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.header}>
           <Text style={styles.greeting}>
-            SIGO / Hello{state.name ? ", " + state.name : ""}!
+            {state.name ? "Hello, " + state.name : "Sigo"}
           </Text>
           <Pressable
             accessibilityRole="button"
@@ -37,9 +37,9 @@ export default function App() {
             onPress={() => router.push("/budget?tab=Allowance%20Plan")}
             style={styles.balanceCard}
           >
-            <Text style={styles.caption}>LEFT TO SPEND TODAY</Text>
+            <Text style={styles.caption}>Left to spend today</Text>
             <Text style={styles.amount}>{peso(budget.left)}</Text>
-            <Text>
+            <Text style={styles.planLink}>
               {!state.due
                 ? "Set up allowance plan  ›"
                 : expired
@@ -47,16 +47,14 @@ export default function App() {
                   : "View allowance plan  ›"}
             </Text>
           </Pressable>
-          <Text style={styles.greeting}>
-            Total balance {peso(budget.total)}
-          </Text>
+          <Text style={styles.detail}>Total balance {peso(budget.total)}</Text>
           {budget.shortfall > 0 && (
-            <Text style={styles.greeting}>
+            <Text style={styles.detail}>
               Bills shortfall {peso(budget.shortfall)}
             </Text>
           )}
           {Boolean(state.due) && budget.over > 0 && !expired && (
-            <Text style={styles.greeting}>
+            <Text style={styles.detail}>
               Over today’s budget {peso(budget.over)}
             </Text>
           )}
@@ -71,7 +69,11 @@ export default function App() {
                   style={styles.tile}
                   onPress={() => router.push(path)}
                 >
-                  <Ionicons name={icon} size={38} color={colors.lime} />
+                  <Ionicons
+                    name={icon + "-outline"}
+                    size={27}
+                    color={colors.teal}
+                  />
                   <Text style={styles.tileLabel}>{label}</Text>
                 </Pressable>
               ))}
@@ -83,33 +85,45 @@ export default function App() {
   );
 }
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.paper },
+  container: { flex: 1, backgroundColor: colors.white },
   body: { flexGrow: 1 },
   header: {
-    backgroundColor: colors.ink,
-    padding: 20,
-    gap: 12,
-    borderBottomLeftRadius: 22,
-    borderBottomRightRadius: 22,
+    backgroundColor: colors.sand,
+    paddingHorizontal: 22,
+    paddingVertical: 24,
+    gap: 14,
   },
-  greeting: { fontWeight: "700", color: colors.lime, fontSize: 16 },
-  balanceCard: {
-    backgroundColor: colors.lime,
-    borderRadius: 18,
-    padding: 16,
-    gap: 4,
-  },
-  caption: {
+  greeting: {
+    fontWeight: "700",
     color: colors.ink,
-    fontWeight: "800",
-    letterSpacing: 1,
-    fontSize: 12,
+    fontSize: 24,
+    letterSpacing: -0.5,
   },
-  amount: { fontSize: 42, fontWeight: "900", color: colors.ink },
-  tileSection: { flexGrow: 1, justifyContent: "center", gap: 18, padding: 18 },
+  balanceCard: {
+    backgroundColor: colors.teal,
+    borderRadius: 18,
+    padding: 20,
+    gap: 6,
+  },
+  caption: { color: colors.white, fontWeight: "500", fontSize: 15 },
+  amount: {
+    fontSize: 42,
+    fontWeight: "700",
+    letterSpacing: -1,
+    color: colors.white,
+  },
+  planLink: { color: colors.white, marginTop: 8, fontSize: 14 },
+  detail: { color: colors.ink, fontSize: 15, fontWeight: "500" },
+  tileSection: {
+    flexGrow: 1,
+    justifyContent: "center",
+    gap: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 28,
+  },
   tileRow: {
     width: "100%",
-    maxWidth: 520,
+    maxWidth: 480,
     alignSelf: "center",
     flexDirection: "row",
     justifyContent: "center",
@@ -117,17 +131,19 @@ const styles = StyleSheet.create({
   },
   tile: {
     width: "29%",
-    maxWidth: 130,
-    aspectRatio: 1,
+    maxWidth: 128,
+    minHeight: 94,
     borderRadius: 14,
-    backgroundColor: colors.ink,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.white,
     alignItems: "center",
     justifyContent: "center",
-    padding: 4,
-    gap: 5,
+    padding: 6,
+    gap: 9,
   },
   tileLabel: {
-    color: colors.white,
+    color: colors.ink,
     fontWeight: "600",
     textAlign: "center",
     fontSize: 13,
