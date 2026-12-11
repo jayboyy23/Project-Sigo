@@ -1,24 +1,11 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, ScrollView, StyleSheet } from "react-native";
+import { DashboardBento } from "./src/DashboardBento";
 import { useRouter } from "expo-router";
 import { usePlan } from "./src/store";
 import { dashboard, peso } from "./src/budget.mjs";
 import { AllowanceEnvelope, AllowanceTrail } from "./src/AllowanceEnvelope";
 import { colors, systemFont } from "./src/ui";
-
-// Edit one tile's label, icon or destination here. Each inner array is one row.
-const rows = [
-  [
-    ["Transactions", "time", "/transactions"],
-    ["Budget Split", "pie-chart", "/budget"],
-    ["Wallets", "wallet", "/wallets"],
-  ],
-  [
-    ["Summary", "bar-chart", "/summary"],
-    ["Bills & Subs", "cash", "/bills"],
-  ],
-];
 
 export default function App() {
   const { state, today } = usePlan();
@@ -44,7 +31,6 @@ export default function App() {
             values={budget.trail}
             onPlan={() => router.push("/budget?tab=Allowance%20Plan")}
           />
-          <Text style={styles.detail}>Total balance {peso(budget.total)}</Text>
           {budget.shortfall > 0 && (
             <Text style={styles.detail}>
               Bills shortfall {peso(budget.shortfall)}
@@ -56,27 +42,7 @@ export default function App() {
             </Text>
           )}
         </View>
-        <View style={styles.tileSection}>
-          {rows.map((row, i) => (
-            <View key={i} style={styles.tileRow}>
-              {row.map(([label, icon, path]) => (
-                <Pressable
-                  accessibilityRole="button"
-                  key={path}
-                  style={styles.tile}
-                  onPress={() => router.push(path)}
-                >
-                  <Ionicons
-                    name={icon + "-outline"}
-                    size={27}
-                    color={colors.teal}
-                  />
-                  <Text style={styles.tileLabel}>{label}</Text>
-                </Pressable>
-              ))}
-            </View>
-          ))}
-        </View>
+        <DashboardBento state={state} budget={budget} today={today} />
       </ScrollView>
     </View>
   );
@@ -98,38 +64,4 @@ const styles = StyleSheet.create({
     letterSpacing: -1.2,
   },
   detail: { color: colors.ink, fontSize: 15, fontWeight: "500" },
-  tileSection: {
-    flexGrow: 1,
-    justifyContent: "center",
-    gap: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 28,
-  },
-  tileRow: {
-    width: "100%",
-    maxWidth: 480,
-    alignSelf: "center",
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 12,
-  },
-  tile: {
-    width: "29%",
-    maxWidth: 128,
-    minHeight: 94,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.white,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 6,
-    gap: 9,
-  },
-  tileLabel: {
-    color: colors.ink,
-    fontWeight: "600",
-    textAlign: "center",
-    fontSize: 13,
-  },
 });
