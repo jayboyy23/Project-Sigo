@@ -114,7 +114,7 @@ export const ui = StyleSheet.create({
     borderRadius: 20,
   },
 });
-export function Page({ title, children }) {
+export function PageEntrance({ children, spaced = false }) {
   const [progress] = useState(() => new Animated.Value(1));
   useFocusEffect(
     useCallback(() => {
@@ -139,33 +139,40 @@ export function Page({ title, children }) {
     }, [progress]),
   );
   return (
+    <Animated.View
+      style={{
+        gap: spaced ? 16 : 0,
+        opacity: progress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0.68, 1],
+        }),
+        transform: [
+          {
+            translateY: progress.interpolate({
+              inputRange: [0, 1],
+              outputRange: [8, 0],
+            }),
+          },
+        ],
+      }}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+export function Page({ title, children }) {
+  return (
     <ScrollView
       style={ui.screen}
       contentContainerStyle={ui.content}
       keyboardShouldPersistTaps="handled"
     >
-      <Animated.View
-        style={{
-          gap: 16,
-          opacity: progress.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0.68, 1],
-          }),
-          transform: [
-            {
-              translateY: progress.interpolate({
-                inputRange: [0, 1],
-                outputRange: [8, 0],
-              }),
-            },
-          ],
-        }}
-      >
+      <PageEntrance spaced>
         <Text accessibilityRole="header" style={ui.title}>
           {title}
         </Text>
         {children}
-      </Animated.View>
+      </PageEntrance>
     </ScrollView>
   );
 }

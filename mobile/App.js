@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { usePlan } from "./src/store";
 import { dashboard, peso } from "./src/budget.mjs";
 import { AllowanceEnvelope, AllowanceTrail } from "./src/AllowanceEnvelope";
-import { colors, systemFont } from "./src/ui";
+import { colors, PageEntrance, systemFont } from "./src/ui";
 
 export default function App() {
   const { state, today } = usePlan();
@@ -15,34 +15,36 @@ export default function App() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.header}>
-          <Text style={styles.greeting}>
-            {state.name ? "Hello, " + state.name : "Sigo"}
-          </Text>
-          <AllowanceEnvelope
-            budget={budget}
-            due={state.due}
-            expired={expired}
-            onPlan={() => router.push("/budget?tab=Allowance%20Plan")}
-          />
-          <AllowanceTrail
-            today={today}
-            due={state.due}
-            values={budget.trail}
-            onPlan={() => router.push("/budget?tab=Allowance%20Plan")}
-          />
-          {budget.shortfall > 0 && (
-            <Text style={styles.detail}>
-              Bills shortfall {peso(budget.shortfall)}
+        <PageEntrance>
+          <View style={styles.header}>
+            <Text style={styles.greeting}>
+              {state.name ? "Hello, " + state.name : "Sigo"}
             </Text>
-          )}
-          {Boolean(state.due) && budget.over > 0 && !expired && (
-            <Text style={styles.detail}>
-              Over today’s budget {peso(budget.over)}
-            </Text>
-          )}
-        </View>
-        <DashboardBento state={state} budget={budget} today={today} />
+            <AllowanceEnvelope
+              budget={budget}
+              due={state.due}
+              expired={expired}
+              onPlan={() => router.push("/budget?tab=Allowance%20Plan")}
+            />
+            <AllowanceTrail
+              today={today}
+              due={state.due}
+              values={budget.trail}
+              onPlan={() => router.push("/budget?tab=Allowance%20Plan")}
+            />
+            {budget.shortfall > 0 && (
+              <Text style={styles.detail}>
+                Bills shortfall {peso(budget.shortfall)}
+              </Text>
+            )}
+            {Boolean(state.due) && budget.over > 0 && !expired && (
+              <Text style={styles.detail}>
+                Over today’s budget {peso(budget.over)}
+              </Text>
+            )}
+          </View>
+          <DashboardBento state={state} budget={budget} today={today} />
+        </PageEntrance>
       </ScrollView>
     </View>
   );

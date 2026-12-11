@@ -12,11 +12,11 @@ import {
 } from "./ui";
 
 const tileGradients = {
-  "/transactions": ["#EDF8FF", "#A6CAFF"],
-  "/budget": ["#F3F2FF", "#CAD5FF"],
-  "/bills": ["#FFFFFF", "#FFF5FA"],
-  "/wallets": ["#FFFFFF", "#E5F4FF"],
-  "/summary": ["#FFFFFF", "#E4EDFC"],
+  "/transactions": ["#EDF8FF", "#A8D0FF"],
+  "/budget": ["#F8EFFF", "#DCC4F7"],
+  "/bills": ["#FFFFFF", "#F6C8DC"],
+  "/wallets": ["#FFFFFF", "#BFEBDD"],
+  "/summary": ["#FFFFFF", "#FFD8B7"],
 };
 
 function Tile({ title, icon, path, style, children }) {
