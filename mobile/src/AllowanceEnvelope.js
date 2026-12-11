@@ -90,6 +90,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
                 <Stop offset="1" stopColor="#B3CFF6" />
               </LinearGradient>
             </Defs>
+            <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="#E4EFFF" />
             <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="url(#fold)" />
             <Path
               d="M0 0 L180 27 L360 0 M0 62 L125 19 M360 62 L235 19"
@@ -240,6 +241,7 @@ const s = StyleSheet.create({
     letterSpacing: -1,
   },
   pocket: {
+    zIndex: 1,
     marginTop: -24,
     height: 58,
     alignItems: "center",

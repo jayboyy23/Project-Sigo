@@ -1,5 +1,8 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
+  AccessibilityInfo,
+  Animated,
+  Easing,
   Platform,
   Pressable,
   Text,
@@ -8,7 +11,7 @@ import {
   ScrollView,
   StyleSheet,
 } from "react-native";
-import { useRouter, usePathname } from "expo-router";
+import { useRouter, usePathname, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
 import { GlassSurface } from "./GlassSurface";
@@ -112,16 +115,57 @@ export const ui = StyleSheet.create({
   },
 });
 export function Page({ title, children }) {
+  const [progress] = useState(() => new Animated.Value(1));
+  useFocusEffect(
+    useCallback(() => {
+      let focused = true;
+      let animation;
+      AccessibilityInfo.isReduceMotionEnabled().then((reduceMotion) => {
+        if (!focused || reduceMotion) return;
+        progress.setValue(0);
+        animation = Animated.timing(progress, {
+          toValue: 1,
+          duration: 210,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: Platform.OS !== "web",
+        });
+        animation.start();
+      });
+      return () => {
+        focused = false;
+        animation?.stop();
+        progress.setValue(1);
+      };
+    }, [progress]),
+  );
   return (
     <ScrollView
       style={ui.screen}
       contentContainerStyle={ui.content}
       keyboardShouldPersistTaps="handled"
     >
-      <Text accessibilityRole="header" style={ui.title}>
-        {title}
-      </Text>
-      {children}
+      <Animated.View
+        style={{
+          gap: 16,
+          opacity: progress.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.68, 1],
+          }),
+          transform: [
+            {
+              translateY: progress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [8, 0],
+              }),
+            },
+          ],
+        }}
+      >
+        <Text accessibilityRole="header" style={ui.title}>
+          {title}
+        </Text>
+        {children}
+      </Animated.View>
     </ScrollView>
   );
 }
