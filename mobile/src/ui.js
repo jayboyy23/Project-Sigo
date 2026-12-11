@@ -27,7 +27,7 @@ export const colors = {
   graphite: "#2157A1",
   silver: "#99BFF2",
   pearl: "#DCEAFF",
-  porcelain: "#F2F7FF",
+  porcelain: "#FAFCFF",
   white: "#FFFFFF",
   muted: "#415D80",
   line: "#CFDEF4",
@@ -185,7 +185,7 @@ export function Footer() {
   const router = useRouter();
   return (
     <View style={nav.dock}>
-      <GlassSurface radius={32} tintColor="rgba(226,240,255,0.83)" />
+      <GlassSurface radius={32} tintColor="rgba(242,248,255,0.84)" />
       {[
         ["Home", "home-outline", "/"],
         ["Log transaction", "add", "/entry"],

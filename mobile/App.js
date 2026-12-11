@@ -48,10 +48,10 @@ export default function App() {
   );
 }
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.porcelain },
+  container: { flex: 1, backgroundColor: colors.white },
   body: { flexGrow: 1, width: "100%", maxWidth: 560, alignSelf: "center" },
   header: {
-    backgroundColor: colors.porcelain,
+    backgroundColor: colors.white,
     paddingHorizontal: 22,
     paddingVertical: 24,
     gap: 14,

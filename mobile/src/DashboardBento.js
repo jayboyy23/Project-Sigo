@@ -9,9 +9,9 @@ import { allocationShades as shades, colors, systemFont } from "./ui";
 const tileGradients = {
   "/transactions": ["#EDF8FF", "#A6CAFF"],
   "/budget": ["#F3F2FF", "#CAD5FF"],
-  "/bills": ["#FFFFFF", "#FBE6F1"],
-  "/wallets": ["#F4FCFF", "#CBEDFC"],
-  "/summary": ["#F7FAFF", "#D4E3FA"],
+  "/bills": ["#FFFFFF", "#FFF5FA"],
+  "/wallets": ["#FFFFFF", "#E5F4FF"],
+  "/summary": ["#FFFFFF", "#E4EDFC"],
 };
 
 function Tile({ title, icon, path, style, children }) {
@@ -25,7 +25,7 @@ function Tile({ title, icon, path, style, children }) {
     >
       <BlueGradient from={from} to={to} />
       <View style={s.icons}>
-        <Ionicons name={icon} size={21} color={colors.graphite} />
+        <Ionicons name={icon} size={21} color={colors.navy} />
         <Ionicons name="chevron-forward" size={13} color={colors.muted} />
       </View>
       <Text style={s.title}>{title}</Text>
