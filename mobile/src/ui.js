@@ -36,12 +36,26 @@ export const colors = {
   line: "#CFDEF4",
 };
 export const allocationShades = [
-  "#2457A5",
-  "#80A9E1",
-  "#547DC6",
-  "#B1CCF5",
-  "#767FC1",
+  "#6B9EDD",
+  "#68AD93",
+  "#AC8AD0",
+  "#DE9B69",
+  "#D986AD",
 ];
+
+const pageTints = {
+  "/transactions": ["#F4F9FF", "#DCEBFF", "#285687"],
+  "/budget": ["#FAF6FF", "#EADDF9", "#644184"],
+  "/wallets": ["#F3FBF7", "#D6F0E5", "#246651"],
+  "/bills": ["#FFF6FA", "#F9DCE9", "#873D60"],
+  "/summary": ["#FFF8F2", "#FBE4CF", "#865026"],
+  "/entry": ["#FFF8F5", "#F8E4DD", "#824B3C"],
+  "/profile": ["#F8F7FC", "#EAE4F5", "#614C7F"],
+};
+
+function usePageTint() {
+  return pageTints[usePathname()] ?? pageTints["/transactions"];
+}
 
 export const pressMotion = StyleSheet.create({
   surface: Platform.select({
@@ -161,14 +175,15 @@ export function PageEntrance({ children, spaced = false }) {
   );
 }
 export function Page({ title, children }) {
+  const [backgroundColor, , accent] = usePageTint();
   return (
     <ScrollView
-      style={ui.screen}
+      style={[ui.screen, { backgroundColor }]}
       contentContainerStyle={ui.content}
       keyboardShouldPersistTaps="handled"
     >
       <PageEntrance spaced>
-        <Text accessibilityRole="header" style={ui.title}>
+        <Text accessibilityRole="header" style={[ui.title, { color: accent }]}>
           {title}
         </Text>
         {children}
@@ -200,11 +215,13 @@ export function Field({ label, value, onChange, ...props }) {
   );
 }
 export function Action({ label, onPress }) {
+  const [, , backgroundColor] = usePageTint();
   return (
     <Pressable
       accessibilityRole="button"
       style={({ pressed }) => [
         ui.button,
+        { backgroundColor },
         pressMotion.surface,
         pressed && pressMotion.pressed,
       ]}
@@ -215,6 +232,7 @@ export function Action({ label, onPress }) {
   );
 }
 export function Choices({ items, value, onChange }) {
+  const [, selection] = usePageTint();
   return (
     <View style={ui.row}>
       {items.map((item) => {
@@ -229,8 +247,8 @@ export function Choices({ items, value, onChange }) {
             style={[
               ui.chip,
               value === k && {
-                backgroundColor: colors.pearl,
-                borderColor: colors.pearl,
+                backgroundColor: selection,
+                borderColor: selection,
               },
             ]}
           >
