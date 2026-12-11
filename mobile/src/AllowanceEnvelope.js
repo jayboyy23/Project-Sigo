@@ -10,6 +10,7 @@ import {
 import Svg, { Defs, LinearGradient, Stop, Path } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { asDate, peso, shift } from "./budget.mjs";
+import { BlueGradient } from "./BlueGradient";
 import { GlassSurface } from "./GlassSurface";
 import { colors, systemFont } from "./ui";
 
@@ -66,6 +67,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
         style={s.envelope}
       >
         <Animated.View style={[s.slip, { transform: [{ translateY: lift }] }]}>
+          <BlueGradient from="#F2FAFF" to="#95BEFA" />
           <Text style={s.caption}>Left to spend today</Text>
           <Text style={s.amount}>{peso(budget.left)}</Text>
         </Animated.View>
@@ -80,19 +82,19 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
             <Defs>
               <LinearGradient id="fold" x1="0%" y1="0%" x2="100%" y2="100%">
                 <Stop offset="0" stopColor="#FFFFFF" />
-                <Stop offset="0.55" stopColor="#EDEDEF" />
-                <Stop offset="1" stopColor="#DBDCDF" />
+                <Stop offset="0.55" stopColor="#E4EFFF" />
+                <Stop offset="1" stopColor="#B3CFF6" />
               </LinearGradient>
             </Defs>
             <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="url(#fold)" />
             <Path
               d="M0 0 L180 27 L360 0 M0 62 L125 19 M360 62 L235 19"
-              stroke="#C5C5C9"
+              stroke="#9EBCE7"
               fill="none"
             />
           </Svg>
           <View style={s.seal}>
-            <GlassSurface radius={20} tintColor="rgba(255,255,255,0.72)" />
+            <GlassSurface radius={20} tintColor="rgba(236,248,255,0.85)" />
             <Animated.View style={{ transform: [{ rotate: turn }] }}>
               <Ionicons name="chevron-down" size={18} color={colors.ink} />
             </Animated.View>

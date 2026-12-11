@@ -1,5 +1,6 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { BlueGradient } from "./BlueGradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { peso, sortEntries } from "./budget.mjs";
@@ -13,6 +14,10 @@ function Tile({ title, icon, path, style, children }) {
       onPress={() => router.push(path)}
       style={({ pressed }) => [s.tile, style, pressed && s.pressed]}
     >
+      <BlueGradient
+        from="#FAFDFF"
+        to={style === s.feature ? "#B6D6FF" : "#DCE9FF"}
+      />
       <View style={s.icons}>
         <Ionicons name={icon} size={21} color={colors.graphite} />
         <Ionicons name="chevron-forward" size={13} color={colors.muted} />
@@ -122,7 +127,9 @@ const s = StyleSheet.create({
   tile: {
     minWidth: 0,
     padding: 14,
-    borderRadius: 21,
+    borderRadius: 23,
+    overflow: "hidden",
+    boxShadow: "0 4px 12px rgba(44,88,149,0.12)",
     borderWidth: 1,
     borderColor: colors.line,
     backgroundColor: colors.white,

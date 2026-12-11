@@ -21,21 +21,21 @@ export const systemFont = Platform.select({
 
 // Shared colors and size controls. Screen-specific styles live beside each screen.
 export const colors = {
-  ink: "#202124",
-  graphite: "#37383B",
-  silver: "#B5B6BA",
-  pearl: "#E9E9EB",
-  porcelain: "#F6F6F7",
+  ink: "#102645",
+  graphite: "#2157A1",
+  silver: "#99BFF2",
+  pearl: "#DCEAFF",
+  porcelain: "#F2F7FF",
   white: "#FFFFFF",
-  muted: "#5A5B60",
-  line: "#DADADD",
+  muted: "#415D80",
+  line: "#CFDEF4",
 };
 export const allocationShades = [
-  "#343538",
-  "#A7A8AC",
-  "#696A6E",
-  "#CECFD2",
-  "#87888D",
+  "#2457A5",
+  "#80A9E1",
+  "#547DC6",
+  "#B1CCF5",
+  "#767FC1",
 ];
 
 export const ui = StyleSheet.create({
@@ -183,7 +183,7 @@ export function Footer() {
   const router = useRouter();
   return (
     <View style={nav.dock}>
-      <GlassSurface radius={32} tintColor="rgba(255,255,255,0.76)" />
+      <GlassSurface radius={32} tintColor="rgba(226,240,255,0.83)" />
       {[
         ["Home", "home-outline", "/"],
         ["Log transaction", "add", "/entry"],
