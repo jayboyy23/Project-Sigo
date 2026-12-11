@@ -166,14 +166,22 @@ export function dashboard(s, today = dateKey()) {
     schedule.push(s.weights[asDate(day).getDay()]);
   const allocation =
     divide(Math.max(0, availableDaily + todaysSpend), schedule)[0] || 0;
+  const left = Math.max(0, Math.min(availableDaily, allocation - todaysSpend));
+  // Project the following days assuming the remaining allowance for today is spent.
+  const dailyPool = Math.max(0, availableDaily);
+  const trail = schedule.length
+    ? [left, ...divide(dailyPool - left, schedule.slice(1))].slice(0, 5)
+    : [];
   return {
+    dailyPool,
+    trail,
     bal,
     total,
     liquid,
     reserved,
     pool,
     available,
-    left: Math.max(0, Math.min(availableDaily, allocation - todaysSpend)),
+    left,
     over: Math.max(0, todaysSpend - allocation),
     shortfall: Math.max(0, reserved - liquid),
   };
