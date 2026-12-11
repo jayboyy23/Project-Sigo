@@ -40,6 +40,18 @@ export const allocationShades = [
   "#767FC1",
 ];
 
+export const pressMotion = StyleSheet.create({
+  surface: Platform.select({
+    web: {
+      transitionProperty: "transform, opacity",
+      transitionDuration: "140ms",
+      transitionTimingFunction: "ease-out",
+    },
+    default: {},
+  }),
+  pressed: { transform: [{ scale: 0.985 }], opacity: 0.9 },
+});
+
 export const ui = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.porcelain },
   content: {
@@ -138,7 +150,15 @@ export function Field({ label, value, onChange, ...props }) {
 }
 export function Action({ label, onPress }) {
   return (
-    <Pressable accessibilityRole="button" style={ui.button} onPress={onPress}>
+    <Pressable
+      accessibilityRole="button"
+      style={({ pressed }) => [
+        ui.button,
+        pressMotion.surface,
+        pressed && pressMotion.pressed,
+      ]}
+      onPress={onPress}
+    >
       <Text style={{ color: colors.white, fontWeight: "700" }}>{label}</Text>
     </Pressable>
   );
@@ -197,12 +217,15 @@ export function Footer() {
           accessibilityLabel={label}
           accessibilityState={{ selected: pathname === path }}
           onPress={() => router.navigate(path)}
-          style={({ pressed }) => ({
-            flex: 1,
-            alignItems: "center",
-            gap: 3,
-            opacity: pressed ? 0.65 : 1,
-          })}
+          style={({ pressed }) => [
+            pressMotion.surface,
+            pressed && pressMotion.pressed,
+            {
+              flex: 1,
+              alignItems: "center",
+              gap: 3,
+            },
+          ]}
         >
           <View style={[nav.symbol, path === "/entry" && nav.add]}>
             <Ionicons

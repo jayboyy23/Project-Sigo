@@ -4,7 +4,12 @@ import { BlueGradient } from "./BlueGradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { peso, sortEntries } from "./budget.mjs";
-import { allocationShades as shades, colors, systemFont } from "./ui";
+import {
+  allocationShades as shades,
+  colors,
+  pressMotion,
+  systemFont,
+} from "./ui";
 
 const tileGradients = {
   "/transactions": ["#EDF8FF", "#A6CAFF"],
@@ -21,7 +26,12 @@ function Tile({ title, icon, path, style, children }) {
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push(path)}
-      style={({ pressed }) => [s.tile, style, pressed && s.pressed]}
+      style={({ pressed }) => [
+        s.tile,
+        style,
+        pressMotion.surface,
+        pressed && pressMotion.pressed,
+      ]}
     >
       <BlueGradient from={from} to={to} />
       <View style={s.icons}>
@@ -145,7 +155,6 @@ const s = StyleSheet.create({
   split: { backgroundColor: colors.white },
   wallet: { flex: 1.18 },
   summary: { flex: 1, backgroundColor: colors.porcelain },
-  pressed: { opacity: 0.77 },
   icons: {
     flexDirection: "row",
     alignItems: "center",

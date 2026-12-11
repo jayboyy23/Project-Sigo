@@ -12,7 +12,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { asDate, peso, shift } from "./budget.mjs";
 import { BlueGradient } from "./BlueGradient";
 import { GlassSurface } from "./GlassSurface";
-import { colors, systemFont } from "./ui";
+import { colors, pressMotion, systemFont } from "./ui";
 
 export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
   const [open, setOpen] = useState(false);
@@ -64,7 +64,11 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`Left to spend today, ${peso(budget.left)}. ${open ? "Hide" : "Show"} breakdown`}
-        style={s.envelope}
+        style={({ pressed }) => [
+          s.envelope,
+          !reduceMotion && pressMotion.surface,
+          pressed && !reduceMotion && pressMotion.pressed,
+        ]}
       >
         <Animated.View style={[s.slip, { transform: [{ translateY: lift }] }]}>
           <BlueGradient from="#F2FAFF" to="#82AEF4" />
@@ -89,7 +93,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
             <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="url(#fold)" />
             <Path
               d="M0 0 L180 27 L360 0 M0 62 L125 19 M360 62 L235 19"
-              stroke="#9EBCE7"
+              stroke="#B9D0EE"
               fill="none"
             />
           </Svg>
@@ -213,14 +217,13 @@ const s = StyleSheet.create({
   envelope: {
     paddingTop: 14,
     backgroundColor: colors.pearl,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: 18,
+    borderRadius: 20,
     overflow: "hidden",
   },
   slip: {
     backgroundColor: colors.white,
-    borderRadius: 12,
+    borderRadius: 14,
+    overflow: "hidden",
     marginHorizontal: 12,
     paddingHorizontal: 18,
     paddingTop: 16,
