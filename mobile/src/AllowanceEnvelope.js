@@ -71,7 +71,7 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
         ]}
       >
         <Animated.View style={[s.slip, { transform: [{ translateY: lift }] }]}>
-          <BlueGradient from="#F2FAFF" to="#82AEF4" />
+          <BlueGradient from="#FFFDF7" to="#EEE6D6" />
           <Text style={s.caption}>Left to spend today</Text>
           <Text style={s.amount}>{peso(budget.left)}</Text>
         </Animated.View>
@@ -85,16 +85,16 @@ export function AllowanceEnvelope({ budget, due, expired, onPlan }) {
           >
             <Defs>
               <LinearGradient id="fold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <Stop offset="0" stopColor="#FFFFFF" />
-                <Stop offset="0.55" stopColor="#E4EFFF" />
-                <Stop offset="1" stopColor="#B3CFF6" />
+                <Stop offset="0" stopColor="#F8EED9" />
+                <Stop offset="0.55" stopColor="#EBDCC0" />
+                <Stop offset="1" stopColor="#DCC8A6" />
               </LinearGradient>
             </Defs>
-            <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="#E4EFFF" />
+            <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="#EBDCC0" />
             <Path d="M0 0 L180 27 L360 0 V62 H0Z" fill="url(#fold)" />
             <Path
               d="M0 0 L180 27 L360 0 M0 62 L125 19 M360 62 L235 19"
-              stroke="#B9D0EE"
+              stroke="#BEA887"
               fill="none"
             />
           </Svg>
@@ -217,7 +217,7 @@ export function AllowanceTrail({ today, due, values, onPlan }) {
 const s = StyleSheet.create({
   envelope: {
     paddingTop: 14,
-    backgroundColor: colors.pearl,
+    backgroundColor: "#E9DBC2",
     borderRadius: 20,
     overflow: "hidden",
   },
@@ -233,7 +233,7 @@ const s = StyleSheet.create({
   },
   caption: { color: colors.ink, fontSize: 15 },
   amount: {
-    color: colors.white,
+    color: colors.navy,
     fontFamily: systemFont,
     fontVariant: ["tabular-nums"],
     fontSize: 44,
