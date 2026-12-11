@@ -3,7 +3,7 @@ import { Stack } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { PlanProvider } from "../store";
-import { colors } from "../ui";
+import { colors, Footer } from "../ui";
 export default function Layout() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.ink }}>
@@ -15,6 +15,7 @@ export default function Layout() {
             contentStyle: { backgroundColor: colors.paper },
           }}
         />
+        <Footer />
       </PlanProvider>
     </SafeAreaView>
   );

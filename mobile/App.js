@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { usePlan } from "./src/store";
 import { dashboard, dateKey, peso } from "./src/budget.mjs";
-import { colors, Footer } from "./src/ui";
+import { colors } from "./src/ui";
 
 // Edit one tile's label, icon or destination here. Each inner array is one row.
 const rows = [
@@ -79,7 +79,6 @@ export default function App() {
           ))}
         </View>
       </ScrollView>
-      <Footer />
     </View>
   );
 }
